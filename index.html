@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسوعة الانشطار النووي - محمد عاصم نهار الرحيلي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      --bg-dark: #050e17;
+      --bg-mid: #0b1e30;
+      --panel: rgba(11, 29, 46, 0.84);
+      --panel-soft: rgba(18, 46, 72, 0.65);
+      --border: rgba(114, 239, 221, 0.24);
+      --accent: #00d4aa;
+      --accent-2: #38bdf8;
+      --gold: #ffd166;
+      --danger: #f97316;
+      --ksa: #006c35;
+      --text: #eef6fb;
+      --muted: #a9c3d4;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(0, 212, 170, 0.14), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(0, 108, 53, 0.18), transparent 45%),
+        linear-gradient(160deg, var(--bg-dark), var(--bg-mid) 55%, #040910);
+      color: var(--text);
+      overflow-x: hidden;
+      padding: 18px;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+
+    .orb-a { width: 320px; height: 320px; background: var(--accent); top: -90px; right: -80px; }
+    .orb-b { width: 360px; height: 360px; background: var(--ksa); bottom: -110px; left: -90px; animation-duration: 18s; }
+    .orb-c { width: 220px; height: 220px; background: var(--accent-2); top: 48%; left: 52%; opacity: 0.14; animation-duration: 21s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-28px, 34px) scale(1.14); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* واجهة البداية */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 40px 24px;
+      box-shadow: var(--shadow);
+      animation: heroIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(26px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ksa-flag {
+      width: 164px;
+      height: 102px;
+      border-radius: 16px;
+      background: var(--ksa);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 14px 34px rgba(0, 108, 53, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      margin-bottom: 22px;
+      animation: flagSway 5.5s ease-in-out infinite;
+    }
+
+    .ksa-shahada {
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .ksa-sword {
+      width: 78%;
+      height: 3.5px;
+      background: #ffffff;
+      border-radius: 99px;
+      margin-top: 9px;
+    }
+
+    @keyframes flagSway {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.1deg); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(0, 212, 170, 0.14);
+      border: 1px solid rgba(0, 212, 170, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-meta {
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.9;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ksa), var(--accent));
+      color: #ffffff;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 16px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 212, 170, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 212, 170, 0.42);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 24px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* المحتوى الرئيسي */
+    .workspace {
+      display: none;
+      padding-bottom: 60px;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(7, 21, 35, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      color: #061521;
+      background: var(--accent);
+    }
+
+    .reading-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .reading-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.15s linear;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .kpi-lbl {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-sec {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-sec.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-sec h2 {
+      margin: 0 0 12px;
+      font-size: 1.42rem;
+      color: var(--accent);
+    }
+
+    .card-sec p {
+      margin: 0 0 12px;
+      line-height: 1.92;
+      color: var(--text);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini-box {
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      color: var(--gold);
+    }
+
+    /* مختبر الانشطار */
+    .lab-canvas-wrap {
+      background: #030a11;
+      border: 1px solid rgba(0, 212, 170, 0.32);
+      border-radius: 20px;
+      padding: 10px;
+      margin-top: 14px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 290px;
+      border-radius: 14px;
+      background: radial-gradient(circle at center, #0a2033, #030a11 75%);
+    }
+
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="range"], input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(4, 14, 24, 0.85);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .formula-banner {
+      margin-top: 14px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--gold);
+      direction: ltr;
+    }
+
+    .calc-result {
+      margin-top: 14px;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+      line-height: 1.9;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 11px 12px;
+      text-align: right;
+    }
+
+    th {
+      background: rgba(0, 212, 170, 0.16);
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .quiz-q {
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q p {
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .opt-btn.correct {
+      background: rgba(0, 108, 53, 0.55);
+      border-color: #22c55e;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(185, 28, 28, 0.45);
+      border-color: #ef4444;
+    }
+
+    .ref-list {
+      margin: 8px 0 0;
+      padding-right: 20px;
+      line-height: 2.1;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 18px 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-a"></div>
+  <div class="ambient-orb orb-b"></div>
+  <div class="ambient-orb orb-c"></div>
+
+  <div class="shell">
+    <!-- الواجهة الافتتاحية -->
+    <section class="hero" id="heroScreen">
+      <div class="ksa-flag" aria-label="علم المملكة العربية السعودية">
+        <div class="ksa-shahada">لا إله إلا الله محمد رسول الله</div>
+        <div class="ksa-sword"></div>
+      </div>
+      <div class="hero-tag">موسوعة العلوم التفاعلية — الإصدار الموسع</div>
+      <h1>الانشطار النووي</h1>
+      <p class="hero-meta">
+        إعداد الطالب: <strong>محمد عاصم نهار الرحيلي</strong> — مادة <strong>العلوم</strong>.
+        عرض علمي متكامل يجمع بين الشرح المبسط، مختبر الانشطار المتسلسل، حاسبة الكتلة والطاقة،
+        جداول المقارنة، واختبار تفاعلي.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="enterWorkspace()">ابدأ العرض</button>
+        <button class="btn-ghost" onclick="enterWorkspace('lab')">الدخول للمختبر مباشرة</button>
+      </div>
+    </section>
+
+    <!-- مساحة المشروع -->
+    <main class="workspace" id="workspace">
+      <header class="sticky-nav">
+        <div>
+          <strong>الانشطار النووي</strong>
+          <span style="color:var(--muted); font-size:0.88rem;"> — محمد عاصم نهار الرحيلي</span>
+        </div>
+        <nav class="nav-links" aria-label="أقسام المشروع">
+          <a class="nav-pill active" href="#sec-atom">الذرة</a>
+          <a class="nav-pill" href="#sec-isotopes">النظائر</a>
+          <a class="nav-pill" href="#sec-uranium">اليورانيوم</a>
+          <a class="nav-pill" href="#lab">المختبر</a>
+          <a class="nav-pill" href="#sec-energy">الطاقة</a>
+          <a class="nav-pill" href="#sec-quiz">الاختبار</a>
+          <a class="nav-pill" href="#sec-refs">المراجع</a>
+        </nav>
+        <button class="btn-ghost" style="padding:7px 14px; font-size:0.86rem;" onclick="returnToHero()">الواجهة</button>
+        <div class="reading-bar">
+          <div class="reading-fill" id="readingFill"></div>
+        </div>
+      </header>
+
+      <!-- مؤشرات علمية -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">~200 MeV</div>
+          <div class="kpi-lbl">طاقة انشطار نواة U-235</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">~2.4 - 2.5</div>
+          <div class="kpi-lbl">متوسط النيوترونات الناتجة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">~0.72%</div>
+          <div class="kpi-lbl">نسبة U-235 في الخام الطبيعي</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">c²</div>
+          <div class="kpi-lbl">معامل تحويل الكتلة لطاقة</div>
+        </div>
+      </section>
+
+      <!-- 1. الذرة -->
+      <article class="card-sec" id="sec-atom" data-delay="0">
+        <h2>1. الذرة والنواة: ميزان القوى</h2>
+        <p>
+          تتألف الذرة من نواة كثيفة تحوي البروتونات الموجبة والنيوترونات المتعادلة، تحيط بها الإلكترونات.
+          داخل النواة تتنافس قوتان رئيسيتان: القوة النووية الشديدة التي تربط النيوكليونات لمسافات قصيرة جداً،
+          وقوة التنافر الكهربائي بين البروتونات.
+        </p>
+        <div class="two-col">
+          <div class="mini-box">
+            <h3>القوة النووية الشديدة</h3>
+            <p style="margin:0; color:var(--muted);">تعمل كرابط قصير المدى يثبّت البروتونات والنيوترونات معاً داخل النواة.</p>
+          </div>
+          <div class="mini-box">
+            <h3>التنافر الكهروستاتيكي</h3>
+            <p style="margin:0; color:var(--muted);">يزداد كلما كبر حجم النواة، مما يجعل الأنوية الثقيلة أكثر عرضة للتشوه.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. النظائر -->
+      <article class="card-sec" id="sec-isotopes" data-delay="120">
+        <h2>2. النظائر والاستقرار النووي</h2>
+        <p>
+          النظائر هي صور مختلفة للعنصر نفسه تشترك في عدد البروتونات (العدد الذري) وتختلف في عدد النيوترونات.
+          هذا الاختلاف يحدد مدى استقرار النواة وهل يمكن شطرها بسهولة عند امتصاص نيوترون.
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>النظير</th>
+                <th>البروتونات</th>
+                <th>النيوترونات</th>
+                <th>السلوك النووي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>يورانيوم-238 (U-238)</td>
+                <td>92</td>
+                <td>146</td>
+                <td>الأكثر وفرة في الطبيعة، غير قابل للانشطار المباشر بالنيوترونات البطيئة</td>
+              </tr>
+              <tr>
+                <td>يورانيوم-235 (U-235)</td>
+                <td>92</td>
+                <td>143</td>
+                <td>انشطاري رئيسي؛ ينشطر بكفاءة عند امتصاص نيوترون حراري</td>
+              </tr>
+              <tr>
+                <td>بلوتونيوم-239 (Pu-239)</td>
+                <td>94</td>
+                <td>145</td>
+                <td>انشطاري اصطناعي يُنتج من أسر النيوترونات في U-238</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 3. اليورانيوم -->
+      <article class="card-sec" id="sec-uranium" data-delay="240">
+        <h2>3. لماذا اليورانيوم-235؟</h2>
+        <p>
+          عندما تلتقط نواة اليورانيوم-235 نيوتروناً بطيئاً تتحول مؤقتاً إلى حالة مثارة غير مستقرة (U-236*)،
+          فتتذبذب وتنقسم إلى شظيتين أخف مع إطلاق نيوترونات حرة. في الطبيعة يشكل هذا النظير نسبة ضئيلة
+          تقارب 0.72%، لذلك تحتاج بعض المفاعلات إلى تخصيب أو مهدئ مناسب.
+        </p>
+      </article>
+
+      <!-- 4. المختبر التفاعلي -->
+      <article class="card-sec" id="lab" data-delay="360">
+        <h2>4. المختبر التفاعلي: محاكاة الانشطار المتسلسل</h2>
+        <p>
+          اضبط عدد النيوترونات الأولية ونسبة التخصيب ثم أطلق نبضة الانشطار لمتابعة تتابع الشظايا والنيوترونات.
+        </p>
+        <div class="lab-canvas-wrap">
+          <canvas id="fissionCanvas" width="900" height="290"></canvas>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <label for="neutronSlider">نيوترونات البدء: <span id="neutronVal">3</span></label>
+            <input type="range" id="neutronSlider" min="1" max="8" value="3" oninput="updateLabLabels()" />
+          </div>
+          <div class="control-group">
+            <label for="enrichmentSlider">احتمال الانشطار (%): <span id="enrichVal">75%</span></label>
+            <input type="range" id="enrichmentSlider" min="20" max="100" value="75" oninput="updateLabLabels()" />
+          </div>
+          <div class="control-group" style="display:flex; gap:8px; align-items:flex-end;">
+            <button class="btn-primary" style="width:100%; padding:11px;" onclick="triggerFissionBurst()">إطلاق نبضة</button>
+            <button class="btn-ghost" style="padding:11px 14px;" onclick="resetLab()">إعادة</button>
+          </div>
+        </div>
+        <div class="calc-result" id="labStats">
+          الأنوية المنشطرة: <strong>0</strong> | النيوترونات النشطة: <strong>0</strong> | الشظايا: <strong>0</strong>
+        </div>
+      </article>
+
+      <!-- 5. السبب العلمي والطاقة -->
+      <article class="card-sec" id="sec-energy" data-delay="480">
+        <h2>5. السبب العلمي وحاسبة أينشتاين</h2>
+        <p>
+          مجموع كتل النواتج والنيوترونات بعد الانشطار يكون أقل قليلاً من كتلة النواة الأصلية.
+          هذا النقص الكتلي (Δm) يتحول إلى طاقة حركية وإشعاعية وحرارية وفق العلاقة:
+        </p>
+        <div class="formula-banner">E = Δm · c²</div>
+
+        <div class="lab-controls" style="margin-top:16px;">
+          <div class="control-group">
+            <label for="massInput">النقص الكتلي (غرام)</label>
+            <input type="number" id="massInput" value="1" step="0.1" min="0.01" />
+          </div>
+          <div class="control-group">
+            <label for="unitSelect">وحدة العرض</label>
+            <select id="unitSelect">
+              <option value="TJ">تيرا جول (TJ)</option>
+              <option value="GWh">جيجاواط ساعة (GWh)</option>
+            </select>
+          </div>
+          <div class="control-group" style="display:flex; align-items:flex-end;">
+            <button class="btn-primary" style="width:100%; padding:11px;" onclick="calculateEnergy()">احسب الطاقة</button>
+          </div>
+        </div>
+        <div class="calc-result" id="energyOutput">
+          اضغط «احسب الطاقة» لعرض القيمة التقريبية لتحويل 1 غرام من الكتلة.
+        </div>
+      </article>
+
+      <!-- 6. الاختبار الذاتي -->
+      <article class="card-sec" id="sec-quiz" data-delay="600">
+        <h2>6. اختبار سريع لتثبيت الفهم</h2>
+        <div class="quiz-q" data-answer="1">
+          <p>السؤال 1: ما الجسيم الذي يُستخدم غالباً لإثارة انشطار نواة اليورانيوم-235؟</p>
+          <button class="opt-btn" onclick="checkAnswer(this, 0)">إلكترون سريع</button>
+          <button class="opt-btn" onclick="checkAnswer(this, 1)">نيوترون حراري مناسب</button>
+          <button class="opt-btn" onclick="checkAnswer(this, 2)">ذرة هيليوم كاملة</button>
+        </div>
+        <div class="quiz-q" data-answer="0">
+          <p>السؤال 2: لماذا لا يُعد الانشطار النووي المنزلي تجربة آمنة أو عملية؟</p>
+          <button class="opt-btn" onclick="checkAnswer(this, 0)">لصعوبة الحصول على وقود انشطاري وخطورة الإشعاع والتفاعلات المتسلسلة</button>
+          <button class="opt-btn" onclick="checkAnswer(this, 1)">لأن النيوترونات لا تملك أي كتلة</button>
+          <button class="opt-btn" onclick="checkAnswer(this, 2)">لأن الماء يوقف التفاعل تماماً في كل الحالات</button>
+        </div>
+        <div class="calc-result" id="quizScore">النتيجة: لم يُحل الاختبار بعد.</div>
+      </article>
+
+      <!-- 7. المراجع -->
+      <article class="card-sec" id="sec-refs" data-delay="720">
+        <h2>7. المراجع والأدلة العلمية</h2>
+        <ul class="ref-list">
+          <li>الوكالة الدولية للطاقة الذرية (IAEA) — أساسيات الفيزياء والانشطار النووي.</li>
+          <li>المعهد الوطني للمعايير والتقنية (NIST) — الثوابت الفيزيائية وسرعة الضوء والكتلة.</li>
+          <li>مقررات العلوم والفيزياء المعتمدة — بنية الذرة والنظائر والتفاعلات النووية.</li>
+        </ul>
+      </article>
+
+      <footer>
+        مشروع العلوم — الانشطار النووي | إعداد: محمد عاصم نهار الرحيلي
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('fissionCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let nuclei = [];
+    let neutrons = [];
+    let sparks = [];
+    let fissionCount = 0;
+    let fragmentCount = 0;
+    let animId = null;
+
+    function updateLabLabels() {
+      document.getElementById('neutronVal').textContent = document.getElementById('neutronSlider').value;
+      document.getElementById('enrichVal').textContent = document.getElementById('enrichmentSlider').value + '%';
+    }
+
+    function seedNuclei() {
+      nuclei = [];
+      const cols = 7;
+      const rows = 3;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          nuclei.push({
+            x: 135 + c * 105 + (r % 2 === 1 ? 22 : 0),
+            y: 62 + r * 82,
+            radius: 17,
+            split: false,
+            pulse: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }
+
+    function resetLab() {
+      neutrons = [];
+      sparks = [];
+      fissionCount = 0;
+      fragmentCount = 0;
+      seedNuclei();
+      updateLabStats();
+    }
+
+    function triggerFissionBurst() {
+      const count = Number(document.getElementById('neutronSlider').value);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        neutrons.push({
+          x: 40 + Math.random() * 60,
+          y: canvas.height / 2 + (Math.random() - 0.5) * 120,
+          vx: Math.cos(angle) * 3.4 + 1.8,
+          vy: Math.sin(angle) * 3.2,
+          life: 240
+        });
+      }
+    }
+
+    function updateLabStats() {
+      document.getElementById('labStats').innerHTML =
+        `الأنوية المنشطرة: <strong>${fissionCount}</strong> | النيوترونات النشطة: <strong>${neutrons.length}</strong> | الشظايا: <strong>${fragmentCount}</strong>`;
+    }
+
+    function stepSimulation() {
+      const prob = Number(document.getElementById('enrichmentSlider').value) / 100;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // رسم الأنوية
+      for (const n of nuclei) {
+        n.pulse += 0.05;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius + Math.sin(n.pulse) * 1.2, 0, Math.PI * 2);
+        if (!n.split) {
+          ctx.fillStyle = '#ffd166';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(0, 212, 170, 0.22)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0, 212, 170, 0.5)';
+          ctx.stroke();
+        }
+      }
+
+      // حركة النيوترونات والتصادم
+      for (let i = neutrons.length - 1; i >= 0; i--) {
+        const p = neutrons[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+
+        if (p.x < 10 || p.x > canvas.width - 10) p.vx *= -1;
+        if (p.y < 10 || p.y > canvas.height - 10) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+
+        for (const n of nuclei) {
+          if (!n.split) {
+            const dx = p.x - n.x;
+            const dy = p.y - n.y;
+            if (Math.hypot(dx, dy) < n.radius + 5 && Math.random() < prob) {
+              n.split = true;
+              fissionCount++;
+              fragmentCount += 2;
+
+              for (let k = 0; k < 10; k++) {
+                const a = (Math.PI * 2 * k) / 10;
+                sparks.push({
+                  x: n.x,
+                  y: n.y,
+                  vx: Math.cos(a) * 2.8,
+                  vy: Math.sin(a) * 2.8,
+                  alpha: 1
+                });
+              }
+
+              const spawned = Math.random() < 0.65 ? 2 : 3;
+              for (let s = 0; s < spawned; s++) {
+                const ang = Math.random() * Math.PI * 2;
+                neutrons.push({
+                  x: n.x,
+                  y: n.y,
+                  vx: Math.cos(ang) * 3.6,
+                  vy: Math.sin(ang) * 3.6,
+                  life: 180
+                });
+              }
+              break;
+            }
+          }
+        }
+
+        if (p.life <= 0 || neutrons.length > 140) {
+          neutrons.splice(i, 1);
+        }
+      }
+
+      // ومضات الطاقة
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.alpha -= 0.04;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 209, 102, ${Math.max(0, sp.alpha)})`;
+        ctx.fill();
+        if (sp.alpha <= 0) sparks.splice(i, 1);
+      }
+
+      updateLabStats();
+      animId = requestAnimationFrame(stepSimulation);
+    }
+
+    function calculateEnergy() {
+      const grams = Number(document.getElementById('massInput').value);
+      const unit = document.getElementById('unitSelect').value;
+      if (!grams || grams <= 0) {
+        document.getElementById('energyOutput').textContent = 'أدخل قيمة موجبة للكتلة.';
+        return;
+      }
+      const c = 299792458;
+      const kg = grams / 1000;
+      const joules = kg * c * c;
+      const tj = joules / 1e12;
+      const gwh = joules / 3.6e12;
+
+      document.getElementById('energyOutput').innerHTML =
+        unit === 'TJ'
+          ? `الطاقة المكافئة لـ <strong>${grams} g</strong> ≈ <strong>${tj.toFixed(2)} TJ</strong> (حوالي ${gwh.toFixed(2)} GWh).`
+          : `الطاقة المكافئة لـ <strong>${grams} g</strong> ≈ <strong>${gwh.toFixed(2)} GWh</strong> (حوالي ${tj.toFixed(2)} TJ).`;
+    }
+
+    const quizState = {};
+    function checkAnswer(btn, idx) {
+      const q = btn.closest('.quiz-q');
+      const correctIdx = Number(q.dataset.answer);
+      const qIndex = Array.from(document.querySelectorAll('.quiz-q')).indexOf(q);
+
+      q.querySelectorAll('.opt-btn').forEach((b, i) => {
+        b.classList.remove('correct', 'wrong');
+        if (i === correctIdx) b.classList.add('correct');
+        else if (i === idx && idx !== correctIdx) b.classList.add('wrong');
+      });
+
+      quizState[qIndex] = idx === correctIdx ? 1 : 0;
+      const total = Object.values(quizState).reduce((a, b) => a + b, 0);
+      document.getElementById('quizScore').textContent = `النتيجة الحالية: ${total} من 2`;
+    }
+
+    function revealCards() {
+      document.querySelectorAll('.card-sec').forEach((sec) => {
+        const delay = Number(sec.dataset.delay || 0);
+        setTimeout(() => sec.classList.add('shown'), delay);
+      });
+    }
+
+    function enterWorkspace(targetId = null) {
+      document.getElementById('heroScreen').style.display = 'none';
+      const ws = document.getElementById('workspace');
+      ws.style.display = 'block';
+      revealCards();
+      if (!animId) {
+        seedNuclei();
+        stepSimulation();
+      }
+      if (targetId) {
+        setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    }
+
+    function returnToHero() {
+      document.getElementById('workspace').style.display = 'none';
+      document.getElementById('heroScreen').style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      document.getElementById('readingFill').style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>
